@@ -1,0 +1,133 @@
+import tkinter
+from tkinter import ttk
+from tkinter import messagebox
+from datetime import datetime, timedelta
+import openpyxl
+import os
+
+
+def Enter_info():
+    First_name = first_name_entry.get()
+    Last_name = last_name_entry.get()
+
+    if First_name and Last_name:
+        Title = Title_combobox.get()
+        item_name = item_name_input.get()
+        amount = Amount_spinbox.get()
+
+
+        if int(amount) < 500:
+
+            current_datetime = datetime.now()
+            Date_Hired = current_datetime.date()
+            time_hired = duration_spinbox.get()
+            return_date = Date_Hired + timedelta(weeks=int(time_hired))
+            print("Title:", Title, "First Name:", First_name, "Last Name:", Last_name)
+            print("has hired:", amount, item_name)
+            print("and they will be returned by", return_date )
+            print("-------------------------------------------------------------------------------------")
+
+
+            filepath = "C:/Users/User/Documents/Github/python-internal/data.xlsx"
+
+            if not os.path.exists(filepath):
+                workbook = openpyxl.Workbook()
+                sheet = workbook.active
+                heading = ["First Name", "Last Name", "Title", "Item Hired", 
+                           "Amount Hired", "Date Hired", "Return Date"]
+                sheet.column_dimensions['A'].width = 25
+                sheet.column_dimensions['B'].width = 25
+                sheet.column_dimensions['C'].width = 25
+                sheet.column_dimensions['D'].width = 25
+                sheet.column_dimensions['E'].width = 25
+                sheet.column_dimensions['F'].width = 25
+                sheet.column_dimensions['G'].width = 25
+                sheet.append(heading)
+                
+                workbook.save(filepath)
+            workbook = openpyxl.load_workbook(filepath)
+            sheet = workbook.active
+            sheet.append([First_name, Last_name, Title, item_name, 
+                           amount, Date_Hired, return_date  ])
+            workbook.save(filepath)
+
+        else:
+            tkinter.messagebox.showwarning(title="error", message="The max number of items is 500")
+    else:
+        tkinter.messagebox.showwarning(title="error", message="First name and Last name are required")
+
+
+
+#set up the window variable
+window = tkinter.Tk()
+window.title("Party Hire")
+
+
+
+frame = tkinter.Frame(window)
+frame.pack()
+
+
+#user/customer info
+user_info_box = tkinter.LabelFrame(frame, text="user Info")
+user_info_box.grid(row=0, column=0, padx=20, pady=20)
+
+first_name_label = tkinter.Label(user_info_box, text="First Name")
+first_name_label.grid(row=0, column=0)
+last_name_label = tkinter.Label(user_info_box, text="Last name")
+last_name_label.grid(row=0, column=1)
+
+
+
+#the entries for first and last name
+first_name_entry = tkinter.Entry(user_info_box)
+first_name_entry.grid(row=1, column=0)
+last_name_entry = tkinter.Entry(user_info_box)
+last_name_entry.grid(row=1, column=1)
+
+
+
+#title of the person and teh inputs in regards to it
+Title_label = tkinter.Label(user_info_box, text="Title")
+Title_label.grid(row=0, column=2)
+Title_combobox = ttk.Combobox(user_info_box, values=["","Mr", "Ms", "Mrs"])
+Title_combobox.grid(row=1, column=2)
+
+
+for widget in user_info_box.winfo_children():
+    widget.grid_configure(padx=10, pady=5)
+
+
+#item info
+item_info_box = tkinter.LabelFrame(frame, text="Item Info")
+item_info_box.grid(row=1, column=0, padx=20, pady=20)
+
+
+item_name_label = tkinter.Label(item_info_box, text="Item Name")
+item_name_label.grid(row=0, column=0)
+item_name_input = ttk.Combobox(item_info_box, values=["","Table And Chairs","Signs","Balloons"])
+item_name_input.grid(row=1, column=0)
+
+Amount_label = tkinter.Label(item_info_box, text="Amount Hired")
+Amount_label.grid(row=0, column=1)
+Amount_spinbox = tkinter.Spinbox(item_info_box, from_=1, to=500)
+Amount_spinbox.grid(row=1, column=1)
+
+
+duration_label = tkinter.Label(item_info_box, text="Weeks hired")
+duration_label.grid(row=0, column=2)
+duration_spinbox = tkinter.Spinbox(item_info_box, from_=1, to=52)
+duration_spinbox.grid(row=1, column=2)
+
+for widget in item_info_box.winfo_children():
+    widget.grid_configure(padx=10, pady=5)
+
+
+#Button
+Button = tkinter.Button(frame, text="Enter Information", command= Enter_info)
+Button.grid(row=3, column=0, sticky="news", padx=10, pady=5)
+
+
+
+
+window.mainloop()
