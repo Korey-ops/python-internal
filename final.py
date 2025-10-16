@@ -4,20 +4,21 @@ from tkinter import messagebox
 from datetime import datetime, timedelta
 import openpyxl
 import os
-
+import random
 
 def Enter_info():
     First_name = first_name_entry.get()
     Last_name = last_name_entry.get()
 
     if First_name and Last_name:
+
         Title = Title_combobox.get()
         item_name = item_name_input.get()
         amount = Amount_spinbox.get()
 
 
         if int(amount) < 500:
-
+            raffle = random.randint(1, 1000)
             current_datetime = datetime.now()
             Date_Hired = current_datetime.date()
             time_hired = duration_spinbox.get()
@@ -32,23 +33,32 @@ def Enter_info():
 
             if not os.path.exists(filepath):
                 workbook = openpyxl.Workbook()
-                sheet = workbook.active
+                sheet1 = workbook.active
                 heading = ["First Name", "Last Name", "Title", "Item Hired", 
                            "Amount Hired", "Date Hired", "Return Date"]
-                sheet.column_dimensions['A'].width = 25
-                sheet.column_dimensions['B'].width = 25
-                sheet.column_dimensions['C'].width = 25
-                sheet.column_dimensions['D'].width = 25
-                sheet.column_dimensions['E'].width = 25
-                sheet.column_dimensions['F'].width = 25
-                sheet.column_dimensions['G'].width = 25
-                sheet.append(heading)
+                sheet1.column_dimensions['A'].width = 25
+                sheet1.column_dimensions['B'].width = 25
+                sheet1.column_dimensions['C'].width = 25
+                sheet1.column_dimensions['D'].width = 25
+                sheet1.column_dimensions['E'].width = 25
+                sheet1.column_dimensions['F'].width = 25
+                sheet1.column_dimensions['G'].width = 25
+                sheet1.append(heading)
+
+                ws2 = workbook.create_sheet("Raffle")
+                Raffle_heading = ["First Name", "Last Name", "Raffle number"]
+                ws2.column_dimensions['A'].width = 25
+                ws2.column_dimensions['B'].width = 25
+                ws2.column_dimensions['C'].width = 25
+                ws2.append(Raffle_heading)
                 
                 workbook.save(filepath)
             workbook = openpyxl.load_workbook(filepath)
-            sheet = workbook.active
-            sheet.append([First_name, Last_name, Title, item_name, 
+            sheet1 = workbook.active
+            sheet1.append([First_name, Last_name, Title, item_name, 
                            amount, Date_Hired, return_date  ])
+            ws2 = workbook['Raffle']
+            ws2.append([First_name, Last_name, raffle])
             workbook.save(filepath)
 
         else:
