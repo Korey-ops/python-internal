@@ -3,6 +3,7 @@ from tkinter import ttk
 from tkinter import messagebox
 from datetime import datetime, timedelta
 import openpyxl
+from openpyxl import load_workbook
 import os
 import random
 
@@ -16,9 +17,10 @@ def Enter_info():
         item_name = item_name_input.get()
         amount = Amount_spinbox.get()
 
-        reciept = receipt_entry.get()
         if int(amount) < 500:
-            if reciept == int:
+
+            reciept = receipt_entry.get()
+            if int(reciept):
                 raffle = random.randint(1, 1000)
                 current_datetime = datetime.now()
                 Date_Hired = current_datetime.date()
@@ -36,7 +38,7 @@ def Enter_info():
                     workbook = openpyxl.Workbook()
                     sheet1 = workbook.active
                     heading = ["First Name", "Last Name", "Title", "Item Hired", 
-                            "Amount Hired", "Date Hired", "Return Date"]
+                            "Amount Hired", "Date Hired", "Return Date", "Receipt Number"]
                     sheet1.column_dimensions['A'].width = 25
                     sheet1.column_dimensions['B'].width = 25
                     sheet1.column_dimensions['C'].width = 25
@@ -44,6 +46,7 @@ def Enter_info():
                     sheet1.column_dimensions['E'].width = 25
                     sheet1.column_dimensions['F'].width = 25
                     sheet1.column_dimensions['G'].width = 25
+                    sheet1.column_dimensions['H'].width = 25
                     sheet1.append(heading)
 
                     ws2 = workbook.create_sheet("Raffle")
@@ -57,7 +60,7 @@ def Enter_info():
                 workbook = openpyxl.load_workbook(filepath)
                 sheet1 = workbook.active
                 sheet1.append([First_name, Last_name, Title, item_name, 
-                            amount, Date_Hired, return_date  ])
+                            amount, Date_Hired, return_date, reciept  ])
                 ws2 = workbook['Raffle']
                 ws2.append([First_name, Last_name, raffle])
                 workbook.save(filepath)
@@ -68,6 +71,27 @@ def Enter_info():
             tkinter.messagebox.showwarning(title="error", message="The max number of items is 500")
     else:
         tkinter.messagebox.showwarning(title="error", message="First name and Last name are required")
+
+    
+
+
+def search():
+        wb = load_workbook(filepath)
+        sheet = wb.active
+
+        search_Value = delete_button.get()
+        for row in sheet.iter_rows():
+            for cell in row:
+                cell_spot = cell.value
+                if cell_spot == search_Value:
+                    cell_row = cell.row
+                    print(f"found  '{search_Value}', in row: '{cell_row}'")
+                    sheet.delete_rows(cell_row)
+                    wb.save("data.xlsx")
+
+
+
+
 
 
 
@@ -133,7 +157,7 @@ duration_spinbox = tkinter.Spinbox(item_info_box, from_=1, to=52)
 duration_spinbox.grid(row=1, column=2)
 
 
-reciept_label = tkinter.Label(item_info_box, text="Item Name")
+reciept_label = tkinter.Label(item_info_box, text="Reciept number")
 reciept_label.grid(row=2, column=0)
 receipt_entry = ttk.Entry(item_info_box)
 receipt_entry.grid(row=3, column=0)
@@ -147,6 +171,42 @@ Button = tkinter.Button(frame, text="Enter Information", command= Enter_info)
 Button.grid(row=3, column=0, sticky="news", padx=10, pady=5)
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+filepath = "C:/Users/User/Documents/Github/python-internal/data.xlsx"
+Delete_window = tkinter.Toplevel(window)
+Delete_window.title("delete window")
+frame2 = tkinter.Frame(Delete_window)
+frame2.pack()
+
+Delete_box = tkinter.LabelFrame(frame2, text="user Info")
+Delete_box.grid(row=0, column=0, padx=20, pady=20)
+
+
+Delete_label = tkinter.Label(Delete_box, text="receipt number to delete")
+Delete_label.grid(row=0, column=0)
+
+delete_button = tkinter.Entry(Delete_box)
+delete_button.grid(row=0, column=1)
+search_button = tkinter.Button(Delete_box, text="delete", command=search)
+search_button.grid(row=0, column=2)
+
+
+close_button = tkinter.Button(Delete_box, text="close", command=Delete_window.destroy)
+close_button.grid(row=1, column=0)
 
 
 window.mainloop()
