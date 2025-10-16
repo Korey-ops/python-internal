@@ -16,50 +16,53 @@ def Enter_info():
         item_name = item_name_input.get()
         amount = Amount_spinbox.get()
 
-
+        reciept = receipt_entry.get()
         if int(amount) < 500:
-            raffle = random.randint(1, 1000)
-            current_datetime = datetime.now()
-            Date_Hired = current_datetime.date()
-            time_hired = duration_spinbox.get()
-            return_date = Date_Hired + timedelta(weeks=int(time_hired))
-            print("Title:", Title, "First Name:", First_name, "Last Name:", Last_name)
-            print("has hired:", amount, item_name)
-            print("and they will be returned by", return_date )
-            print("-------------------------------------------------------------------------------------")
+            if reciept == int:
+                raffle = random.randint(1, 1000)
+                current_datetime = datetime.now()
+                Date_Hired = current_datetime.date()
+                time_hired = duration_spinbox.get()
+                return_date = Date_Hired + timedelta(weeks=int(time_hired))
+                print("Title:", Title, "First Name:", First_name, "Last Name:", Last_name)
+                print("has hired:", amount, item_name)
+                print("and they will be returned by", return_date )
+                print("-------------------------------------------------------------------------------------")
 
 
-            filepath = "C:/Users/User/Documents/Github/python-internal/data.xlsx"
+                filepath = "C:/Users/User/Documents/Github/python-internal/data.xlsx"
 
-            if not os.path.exists(filepath):
-                workbook = openpyxl.Workbook()
+                if not os.path.exists(filepath):
+                    workbook = openpyxl.Workbook()
+                    sheet1 = workbook.active
+                    heading = ["First Name", "Last Name", "Title", "Item Hired", 
+                            "Amount Hired", "Date Hired", "Return Date"]
+                    sheet1.column_dimensions['A'].width = 25
+                    sheet1.column_dimensions['B'].width = 25
+                    sheet1.column_dimensions['C'].width = 25
+                    sheet1.column_dimensions['D'].width = 25
+                    sheet1.column_dimensions['E'].width = 25
+                    sheet1.column_dimensions['F'].width = 25
+                    sheet1.column_dimensions['G'].width = 25
+                    sheet1.append(heading)
+
+                    ws2 = workbook.create_sheet("Raffle")
+                    Raffle_heading = ["First Name", "Last Name", "Raffle number"]
+                    ws2.column_dimensions['A'].width = 25
+                    ws2.column_dimensions['B'].width = 25
+                    ws2.column_dimensions['C'].width = 25
+                    ws2.append(Raffle_heading)
+                    
+                    workbook.save(filepath)
+                workbook = openpyxl.load_workbook(filepath)
                 sheet1 = workbook.active
-                heading = ["First Name", "Last Name", "Title", "Item Hired", 
-                           "Amount Hired", "Date Hired", "Return Date"]
-                sheet1.column_dimensions['A'].width = 25
-                sheet1.column_dimensions['B'].width = 25
-                sheet1.column_dimensions['C'].width = 25
-                sheet1.column_dimensions['D'].width = 25
-                sheet1.column_dimensions['E'].width = 25
-                sheet1.column_dimensions['F'].width = 25
-                sheet1.column_dimensions['G'].width = 25
-                sheet1.append(heading)
-
-                ws2 = workbook.create_sheet("Raffle")
-                Raffle_heading = ["First Name", "Last Name", "Raffle number"]
-                ws2.column_dimensions['A'].width = 25
-                ws2.column_dimensions['B'].width = 25
-                ws2.column_dimensions['C'].width = 25
-                ws2.append(Raffle_heading)
-                
+                sheet1.append([First_name, Last_name, Title, item_name, 
+                            amount, Date_Hired, return_date  ])
+                ws2 = workbook['Raffle']
+                ws2.append([First_name, Last_name, raffle])
                 workbook.save(filepath)
-            workbook = openpyxl.load_workbook(filepath)
-            sheet1 = workbook.active
-            sheet1.append([First_name, Last_name, Title, item_name, 
-                           amount, Date_Hired, return_date  ])
-            ws2 = workbook['Raffle']
-            ws2.append([First_name, Last_name, raffle])
-            workbook.save(filepath)
+            else:
+                tkinter.messagebox.showwarning(title="error", message="The Reciept Number must be a number")
 
         else:
             tkinter.messagebox.showwarning(title="error", message="The max number of items is 500")
@@ -128,6 +131,12 @@ duration_label = tkinter.Label(item_info_box, text="Weeks hired")
 duration_label.grid(row=0, column=2)
 duration_spinbox = tkinter.Spinbox(item_info_box, from_=1, to=52)
 duration_spinbox.grid(row=1, column=2)
+
+
+reciept_label = tkinter.Label(item_info_box, text="Item Name")
+reciept_label.grid(row=2, column=0)
+receipt_entry = ttk.Entry(item_info_box)
+receipt_entry.grid(row=3, column=0)
 
 for widget in item_info_box.winfo_children():
     widget.grid_configure(padx=10, pady=5)
