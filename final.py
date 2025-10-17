@@ -9,7 +9,7 @@ import random
 
 
 #defining submision of the form
-def Enter_info():
+def enter_info():
     #pulling values for teh first and last name variables
     First_name = first_name_entry.get()
     Last_name = last_name_entry.get()
@@ -19,9 +19,9 @@ def Enter_info():
         
         #Pulling values for teh title of the person
         #the name of the item and finally the amount of said item
-        Title = Title_combobox.get()
+        Title = title_combobox.get()
         item_name = item_name_input.get()
-        amount = Amount_spinbox.get()
+        amount = amount_spinbox.get()
 
         #checking the form for if the amount of items hired is less than 500
         if int(amount) < 500:
@@ -142,7 +142,7 @@ def search():
 
 
 #define the raffle pull command
-def Raffle_pull():
+def raffle_pull():
     #loading the workbook and also loading specific sheet by name
     workbook = openpyxl.load_workbook(filepath)
     ws2 = workbook['Raffle']
@@ -184,10 +184,10 @@ last_name_entry = tkinter.Entry(user_info_box)
 last_name_entry.grid(row=1, column=1)
 
 #title of the person and teh inputs in regards to it
-Title_label = tkinter.Label(user_info_box, text="Title")
-Title_label.grid(row=0, column=2)
-Title_combobox = ttk.Combobox(user_info_box, values=["","Mr", "Ms", "Mrs"])
-Title_combobox.grid(row=1, column=2)
+title_label = tkinter.Label(user_info_box, text="Title")
+title_label.grid(row=0, column=2)
+title_combobox = ttk.Combobox(user_info_box, values=["","Mr", "Ms", "Mrs"])
+title_combobox.grid(row=1, column=2)
 
 #all widgets inside this child frame will abide by this spacing
 for widget in user_info_box.winfo_children():
@@ -206,10 +206,10 @@ item_name_input = ttk.Combobox(item_info_box, values=["","Table And Chairs","Sig
 item_name_input.grid(row=1, column=0)
 
 #The labels and input for the amount of items using a spinbox for ease of choice
-Amount_label = tkinter.Label(item_info_box, text="Amount Hired")
-Amount_label.grid(row=0, column=1)
-Amount_spinbox = tkinter.Spinbox(item_info_box, from_=1, to=500)
-Amount_spinbox.grid(row=1, column=1)
+amount_label = tkinter.Label(item_info_box, text="Amount Hired")
+amount_label.grid(row=0, column=1)
+amount_spinbox = tkinter.Spinbox(item_info_box, from_=1, to=500)
+amount_spinbox.grid(row=1, column=1)
 
 #The labels and input for the duration of weeks using a spinbox
 duration_label = tkinter.Label(item_info_box, text="Weeks hired")
@@ -230,60 +230,60 @@ for widget in item_info_box.winfo_children():
 
 
 #Button for the data submission
-Button = tkinter.Button(frame, text="Enter Information", command= Enter_info)
-Button.grid(row=3, column=0, sticky="news", padx=10, pady=5)
+button = tkinter.Button(frame, text="Enter Information", command= enter_info)
+button.grid(row=3, column=0, sticky="news", padx=10, pady=5)
 
 
 #identifying the filepath outside a variable definition because of use in open code
 filepath = "C:/Users/User/Documents/Github/python-internal/data.xlsx"
 
 #creating an admin window
-Delete_window = tkinter.Toplevel(window)
-Delete_window.title("delete window")
+delete_window = tkinter.Toplevel(window)
+delete_window.title("delete window")
 
 #creating a parent frame for the window
-frame2 = tkinter.Frame(Delete_window)
+frame2 = tkinter.Frame(delete_window)
 frame2.pack()
 
 #creating a childframe for the admin window
-Delete_box = tkinter.LabelFrame(frame2, text="user Info")
-Delete_box.grid(row=0, column=0, padx=20, pady=20)
+delete_box = tkinter.LabelFrame(frame2, text="user Info")
+delete_box.grid(row=0, column=0, padx=20, pady=20)
 
 #label for the delete child frame and its entries
-Delete_label = tkinter.Label(Delete_box, text="receipt number to delete")
-Delete_label.grid(row=0, column=0)
+delete_label = tkinter.Label(delete_box, text="receipt number to delete")
+delete_label.grid(row=0, column=0)
 
 #entry for the delete value traced by receipt number
-delete_button = tkinter.Entry(Delete_box)
+delete_button = tkinter.Entry(delete_box)
 delete_button.grid(row=0, column=1)
 #Buttone to execute the search and delete definition
-search_button = tkinter.Button(Delete_box, text="delete", command=search)
+search_button = tkinter.Button(delete_box, text="delete", command=search)
 search_button.grid(row=0, column=2)
 
 #all widgets inside this child frame will abide by this spacing
-for widget in Delete_box.winfo_children():
+for widget in delete_box.winfo_children():
     widget.grid_configure(padx=10, pady=5)
 
 
 
 #Raffle admin childframe    
-Raffle_box = tkinter.LabelFrame(frame2, text="user Info")
-Raffle_box.grid(row=1, column=0, padx=20, pady=20)
+raffle_box = tkinter.LabelFrame(frame2, text="user Info")
+raffle_box.grid(row=1, column=0, padx=20, pady=20)
 
 
 #label and button for pulling the raffle numbers and attached names
-Raffle_label = tkinter.Label(Raffle_box, text="Pull raffle list")
-Raffle_label.grid(row=0, column=0)
-Raffle_button = tkinter.Button(Raffle_box, text="pull list", command= Raffle_pull)
-Raffle_button.grid(row=0, column=1)
+raffle_label = tkinter.Label(raffle_box, text="Pull raffle list")
+raffle_label.grid(row=0, column=0)
+raffle_button = tkinter.Button(raffle_box, text="pull list", command= raffle_pull)
+raffle_button.grid(row=0, column=1)
 
 #all widgets inside this child frame will abide by this spacing
-for widget in Raffle_box.winfo_children():
+for widget in raffle_box.winfo_children():
     widget.grid_configure(padx=10, pady=5)
 
 
 #button to execute the close window command
-close_button = tkinter.Button(frame2, text="close", command=Delete_window.destroy)
+close_button = tkinter.Button(frame2, text="close", command=delete_window.destroy)
 close_button.grid(row=2, column=0, padx=10, pady=5)
 
 
