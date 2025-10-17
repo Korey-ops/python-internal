@@ -8,23 +8,27 @@ import os
 import random
 
 
+
 #defining submision of the form
 def enter_info():
     #pulling values for teh first and last name variables
-    First_name = first_name_entry.get()
-    Last_name = last_name_entry.get()
+    first_name = first_name_entry.get()
+    last_name = last_name_entry.get()
 
     #Checking the form for if the boxes for first and last name are filled
-    if First_name and Last_name:
+    if first_name and last_name:
         
         #Pulling values for teh title of the person
         #the name of the item and finally the amount of said item
-        Title = title_combobox.get()
+        title = title_combobox.get()
         item_name = item_name_input.get()
         amount = amount_spinbox.get()
 
+        #setting a constant variable
+        MAX_ITEMS = 500
+
         #checking the form for if the amount of items hired is less than 500
-        if int(amount) < 500:
+        if int(amount) < MAX_ITEMS:
             
             #Looking at the form and pulling the value for the receipt number
             reciept = receipt_entry.get()
@@ -38,14 +42,14 @@ def enter_info():
                 #Getting the current date and assigning it a variable
                 current_datetime = datetime.now()
                 #Getting only the date from the sate time variable
-                Date_Hired = current_datetime.date()
+                date_Hired = current_datetime.date()
                 #pulling the value from the duration spinbox and assigning it a variable
                 time_hired = duration_spinbox.get()
                 #calculating the date of return for that specific order fullfilment
-                return_date = Date_Hired + timedelta(weeks=int(time_hired))
+                return_date = date_Hired + timedelta(weeks=int(time_hired))
 
                 # a simple print process for the data and for instant recollection before moving onto the next order
-                print("Title:", Title, "First Name:", First_name, "Last Name:", Last_name)
+                print("Title:", title, "First Name:", first_name, "Last Name:", last_name)
                 print("has hired:", amount, item_name)
                 print("and they will be returned by", return_date )
                 print("-------------------------------------------------------------------------------------")
@@ -71,7 +75,7 @@ def enter_info():
                     sheet1.column_dimensions['F'].width = 25
                     sheet1.column_dimensions['G'].width = 25
                     sheet1.column_dimensions['H'].width = 25
-                    #appending all of the dimension changes and teh creation of teh workboook
+                    #appending all of the dimension changes and the creation of the workboook
                     sheet1.append(heading)
 
                     #setting up a second sheet
@@ -93,16 +97,16 @@ def enter_info():
                 #setting sheet one to the default sheet
                 sheet1 = workbook.active
                 #appending values of the multiple variables 
-                sheet1.append([First_name, Last_name, Title, item_name, 
-                            amount, Date_Hired, return_date, reciept  ])
+                sheet1.append([first_name, last_name, title, item_name, 
+                            amount, date_Hired, return_date, reciept  ])
                 #loading the individual sheet by the name
                 ws2 = workbook['Raffle']
                 #appending the values to the selected sheet
-                ws2.append([First_name, Last_name, raffle])
+                ws2.append([first_name, last_name, raffle])
                 #saving the file
                 workbook.save(filepath)
             else:
-                #if the receipt number is not a number if not it will shopw an error message
+                #if the receipt number is not a number if not it will shop an error message
                 tkinter.messagebox.showwarning(title="error", message="The Reciept Number must be a number")
 
         else:
@@ -112,7 +116,6 @@ def enter_info():
         #if the first and last name values are not filled it will how an error message
         tkinter.messagebox.showwarning(title="error", message="First name and Last name are required")
     
-
 #defining the search command for a button
 def search():
         #Loading the workbook then asigning it the sheet variable
@@ -138,8 +141,6 @@ def search():
                     sheet.delete_rows(cell_row)
                     #save the file
                     wb.save("data.xlsx")
-
-
 
 #define the raffle pull command
 def raffle_pull():
@@ -194,7 +195,6 @@ for widget in user_info_box.winfo_children():
     widget.grid_configure(padx=10, pady=5)
 
 
-
 #item info child frame
 item_info_box = tkinter.LabelFrame(frame, text="Item Info")
 item_info_box.grid(row=1, column=0, padx=20, pady=20)
@@ -228,10 +228,10 @@ for widget in item_info_box.winfo_children():
     widget.grid_configure(padx=10, pady=5)
 
 
-
 #Button for the data submission
 button = tkinter.Button(frame, text="Enter Information", command= enter_info)
 button.grid(row=3, column=0, sticky="news", padx=10, pady=5)
+
 
 
 #identifying the filepath outside a variable definition because of use in open code
@@ -256,6 +256,7 @@ delete_label.grid(row=0, column=0)
 #entry for the delete value traced by receipt number
 delete_button = tkinter.Entry(delete_box)
 delete_button.grid(row=0, column=1)
+
 #Buttone to execute the search and delete definition
 search_button = tkinter.Button(delete_box, text="delete", command=search)
 search_button.grid(row=0, column=2)
@@ -265,11 +266,9 @@ for widget in delete_box.winfo_children():
     widget.grid_configure(padx=10, pady=5)
 
 
-
 #Raffle admin childframe    
 raffle_box = tkinter.LabelFrame(frame2, text="user Info")
 raffle_box.grid(row=1, column=0, padx=20, pady=20)
-
 
 #label and button for pulling the raffle numbers and attached names
 raffle_label = tkinter.Label(raffle_box, text="Pull raffle list")
@@ -287,5 +286,6 @@ close_button = tkinter.Button(frame2, text="close", command=delete_window.destro
 close_button.grid(row=2, column=0, padx=10, pady=5)
 
 
-#window is put inro a loop at the start this signifies the completion of the code in thisj line
+
+#window is put inro a loop at the start this signifies the completion of the code in this line
 window.mainloop()
